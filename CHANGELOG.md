@@ -2,6 +2,14 @@
 
 本项目所有值得记录的变更都列在这里。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.4.5] - 2026-12-02
+
+### 变更
+
+- 放宽 `@deepseek-ai/dsh-*` peer：精确 `0.2.1-rc.5` 改为 `>=0.2.1-rc.5 <0.2.2-0 || >=0.2.2-rc.0 <0.2.3-0`。DSH 0.2.2-rc.5 的安装门闸（`includePrerelease: true`）和普通 semver 都能接受 `0.2.2-rc.5`，同时仍接受 `0.2.1-rc.5`，并且不包含 `0.2.3-alpha.3`。
+- `@deepseek-ai/cordis` peer 从 `~4.0.4` 放宽到 `>=4.0.4 <4.2.0-0`。官方 `@deepseek-ai/dsh@0.2.2-rc.5` 依赖 `cordis ~4.1.0`（已发布 `4.1.0`）。门闸不检查 cordis，但 `~4.0.4` 盖不住宿主上的 `4.1.0`；上界 `<4.2.0-0` 排除已发布的 `4.2.0-alpha`。
+- 开发依赖对齐到该宿主：`@deepseek-ai/dsh-*` 为 `0.2.2-rc.5`，`cordis` 为 `~4.1.0`。直接依赖的 `@deepseek-ai/schemastery` 从 `~3.18.5` 收到 `~3.19.0`，与 `dsh-settings@0.2.2-rc.5` 的 peer 对齐，避免两份副本让 `tsc` 无法写出声明文件。`pnpm-lock.yaml` 已按新范围重写。
+
 ## [0.4.4] - 2026-11-03
 
 ### 修复
